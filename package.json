@@ -11,6 +11,8 @@
     "start": "vite build && node server/index.ts",
     "build": "vite build",
     "serve": "node server/index.ts",
+    "cf:dev": "vite build && wrangler dev",
+    "cf:deploy": "vite build && wrangler deploy",
     "test": "tsc && node --test \"tests/*.test.ts\""
   },
   "dependencies": {
@@ -21,6 +23,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
   }
 }

@@ -38,8 +38,17 @@ Après chaque changement, arrête le jeu (Ctrl+C) et relance `npm start`.
 ## Organisation
 
 - `shared/regles.ts` : les règles, en fonctions pures. `vuePour` décide de ce que chaque joueur a le droit de voir.
-- `server/` : parties en mémoire, connexions, envoi de la page.
+- `server/` : parties en mémoire, connexions (`jeu.ts`, commun à Node et Cloudflare), envoi de la page.
 - `client/` : l'interface. Le code est du React, exécuté par Preact (plus léger).
+
+## Sur Cloudflare
+
+Adresse : https://placebo.larplab.dev, réglée par `routes` dans `wrangler.jsonc`. Cloudflare sert la page ; un seul Durable Object (`server/worker.js`) garde toutes les parties en mémoire.
+
+- Essayer en local : `npm run cf:dev`
+- Mettre en ligne : `npm run cf:deploy` (un push ne suffit pas)
+
+Une mise en ligne efface les parties en cours. Si tous les joueurs se déconnectent en même temps, Cloudflare peut effacer la partie avant les 10 minutes prévues.
 
 ## Sur un VPS
 

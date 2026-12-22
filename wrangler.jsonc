@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "placebo",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  // Seule adresse du site : workers.dev est fermé.
+  "routes": [{ "pattern": "placebo.larplab.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  // Cloudflare sert la page (les liens /ABCD aussi) ; seul le temps réel va au serveur.
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application", "run_worker_first": ["/socket.io/*"] },
+  "durable_objects": { "bindings": [{ "name": "JEU", "class_name": "Jeu" }] },
+  // Classe SQLite : la seule permise en offre gratuite. Rien n'y est écrit.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Jeu"] }]
+}
