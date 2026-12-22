@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { CONFIG, NOM_DU_JEU } from "../shared/config.ts";
 import { codeDuLien, type Connexion } from "./connexion.ts";
+import { Pied } from "./Pied.tsx";
 import { T } from "./textes.ts";
 
 export function Accueil({ cx }: { cx: Connexion }) {
@@ -21,7 +22,7 @@ export function Accueil({ cx }: { cx: Connexion }) {
   return (
     <main className="page accueil">
       <header>
-        <div className="logo" aria-hidden="true"><i /><i /><i /></div>
+        <div className="logo" />
         <h1>{NOM_DU_JEU}</h1>
         <p>{T.accueil.accroche}</p>
       </header>
@@ -48,6 +49,7 @@ export function Accueil({ cx }: { cx: Connexion }) {
           </div>
         </form>
       )}
+      <Pied />
     </main>
   );
 }

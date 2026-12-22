@@ -31,9 +31,17 @@ Après chaque changement, arrête le jeu (Ctrl+C) et relance `npm start`.
 | Quoi | Où |
 | --- | --- |
 | Rayon, points, score cible, limite de mots, délais | `shared/config.ts` |
-| Mots (14 caractères maximum, sans doublon) | `shared/mots.ts` |
-| Textes et noms d'équipe | `client/textes.ts` |
+| Mots par langue (14 caractères maximum, sans doublon) | `shared/mots.ts` |
+| Textes et noms d'équipe par langue | `client/textes/` |
+| Pages légales par langue | `client/legal/` |
+| Adresse e-mail des pages légales | `CONTACT` dans `shared/config.ts` |
 | Couleurs et animations | `client/style.css` |
+
+## Langues
+
+Français, anglais, espagnol. Chacun voit l'interface dans la langue de son navigateur, ou celle choisie en bas de page. Les mots, communs à tous, suivent la langue de l'hôte au lancement.
+
+Pour en ajouter une : `LANGUES` dans `shared/config.ts`, une liste dans `shared/mots.ts`, un fichier dans `client/textes/` et un dans `client/legal/`. `npm test` signale ce qui manque dans les deux premiers.
 
 ## Organisation
 

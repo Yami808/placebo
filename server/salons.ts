@@ -107,7 +107,8 @@ export function traiter(salon: Salon, joueur: Joueur, action: Action): Erreur | 
     case "lancer":
       if (p || !estHote) return "interdit";
       if (!peutLancer(salon.joueurs)) return "equipesIncompletes";
-      return jouer(nouvellePartie(MOTS, hasard));
+      // Langue absente (page ouverte avant une mise à jour) ou inconnue : français.
+      return jouer(nouvellePartie(typeof action.langue === "string" && Object.hasOwn(MOTS, action.langue) ? MOTS[action.langue] : MOTS.fr, hasard));
     case "placer":
       return jouer(p && peutJouer(p, joueur) ? placer(p, joueur.id, action.indice, action.pos) : null);
     case "valider":

@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CONFIG } from "../shared/config.ts";
-import { MOTS } from "../shared/mots.ts";
+import { MOTS as BANQUES } from "../shared/mots.ts";
 import {
   CENTRE, autre, estPlaceValide, estTrouve, gagnant, nouvellePartie, peutJouer, placeLaPlusProche, placer, suivant, valider, vuePour,
   type CartePosee, type Partie, type Pos,
 } from "../shared/regles.ts";
 
+const MOTS = BANQUES.fr;
 const R = CONFIG.rayonZone;
 const { trouve: TROUVE, rate: RATE, vol: VOL } = CONFIG.points;
 const { grille: G, carte: C } = CONFIG;
@@ -21,9 +22,11 @@ function devinette(modif: Partial<Partie> = {}): Partie {
 const carte = (x: number, y: number): CartePosee => ({ carte: { type: "mot", valeur: `${x}-${y}` }, pos: { x, y } });
 
 test("banque : assez de mots, 14 caractères maximum, sans doublon", () => {
-  assert.ok(MOTS.length >= 100);
-  assert.deepEqual(MOTS.filter((m) => !m || [...m].length > 14), []);
-  assert.equal(new Set(MOTS.map((m) => m.toLowerCase())).size, MOTS.length);
+  for (const mots of Object.values(BANQUES)) {
+    assert.ok(mots.length >= 100);
+    assert.deepEqual(mots.filter((m) => !m || [...m].length > 14), []);
+    assert.equal(new Set(mots.map((m) => m.toLowerCase())).size, mots.length);
+  }
 });
 
 test("départ : mots posés sans chevauchement, propositions distinctes", () => {

@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
-import { NOM_DU_JEU } from "./shared/config.ts";
+import { CONTACT, LANGUES, NOM_DU_JEU } from "./shared/config.ts";
 
 export default defineConfig({
   root: "client",
-  build: { outDir: "../dist", emptyOutDir: true },
+  build: { outDir: "../dist", emptyOutDir: true, rolldownOptions: { input: ["client/index.html", ...Object.keys(LANGUES).map((l) => `client/legal/${l}.html`)] } },
   // Preact remplace React (même API, bien plus léger).
   resolve: {
     alias: {
@@ -12,5 +12,5 @@ export default defineConfig({
       react: "preact/compat",
     },
   },
-  plugins: [{ name: "nom-du-jeu", transformIndexHtml: (html) => html.replaceAll("%NOM%", NOM_DU_JEU) }],
+  plugins: [{ name: "nom-du-jeu", transformIndexHtml: (html) => html.replaceAll("%NOM%", NOM_DU_JEU).replaceAll("%CONTACT%", CONTACT) }],
 });

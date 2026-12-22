@@ -22,7 +22,7 @@ body { min-height: 100dvh; background: radial-gradient(circle at 50% 30%, #2b615
 h1, h2 { font-family: var(--titre); line-height: 1.1; }
 ul { list-style: none; padding: 0; }
 
-button, input { font: inherit; color: inherit; min-height: 44px; border-radius: 10px; }
+button, input, select { font: inherit; color: inherit; min-height: 44px; border-radius: 10px; }
 button {
   padding: 8px 14px; border: 0; background: #fffaf0; color: var(--encre); font-weight: 600; cursor: pointer; touch-action: manipulation;
   box-shadow: 0 3px 0 #c9b48b, 0 0 0 1px #c9b48b;
@@ -46,6 +46,23 @@ input { width: 100%; padding: 8px 12px; border: 2px solid #b79e74; background: #
 .bandeau, .attente { color: var(--papier); text-align: center; padding: 12px 16px; }
 .bandeau { position: fixed; inset: auto 12px 12px; margin: auto; max-width: 420px; z-index: 5; background: var(--encre); border-radius: 12px; }
 
+.pied { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center; font-size: 14px; }
+.pied label { display: flex; gap: 8px; align-items: center; }
+.pied select { padding: 8px; border: 2px solid #b79e74; background: #fff; color: var(--encre); font-weight: 400; }
+.pied a { color: inherit; padding: 12px 0; }
+.page > .pied { color: var(--papier); }
+
+/* Pages légales */
+.legal a { color: inherit; }
+.legal > nav { color: var(--papier); }
+.legal > nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.legal > nav a { padding: 12px 0; }
+.legal > nav [aria-current] { font-weight: 700; text-decoration: none; }
+.legal ul { list-style: disc; padding-left: 20px; }
+.legal li + li { margin-top: 6px; }
+.legal h2 { margin-top: 14px; }
+.legal p, .legal li { overflow-wrap: anywhere; }
+
 /* Accueil et salon */
 .page { width: 100%; max-width: 760px; margin: auto; padding: 20px 12px; display: grid; gap: 16px; }
 .accueil { max-width: 420px; min-height: 100dvh; align-content: center; gap: 28px; }
@@ -54,10 +71,8 @@ input { width: 100%; padding: 8px 12px; border: 2px solid #b79e74; background: #
 .accueil h1:not(.petit) { font-size: clamp(48px, 16vw, 68px); margin: 10px 0 8px; }
 .petit { font-size: 28px; }
 .salon > .petit { color: var(--papier); text-align: center; }
-.logo { display: flex; justify-content: center; }
-.logo i { width: 58px; height: 40px; border-radius: 7px; background: var(--papier); box-shadow: 0 4px 0 #0004; rotate: -9deg; }
-.logo i:nth-child(2) { background: var(--jaune); translate: 0 -10px; rotate: 4deg; z-index: 1; }
-.logo i:nth-child(3) { rotate: 11deg; }
+.logo { width: 112px; height: 112px; margin: auto; background: url(./logo.svg) center / contain no-repeat; }
+.legal .logo { width: 80px; height: 80px; }
 .invitation { font: 700 20px/1.2 var(--titre); }
 .ou { text-align: center; color: var(--encre-douce); }
 .saisie-code { text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; }

@@ -1,4 +1,5 @@
 /** Ce qui circule entre le navigateur et le serveur. */
+import type { Langue } from "./config.ts";
 import type { Equipe, Pos, Role, VuePartie } from "./regles.ts";
 
 export type JoueurPublic = { id: string; pseudo: string; equipe: Equipe; role: Role; connecte: boolean };
@@ -9,7 +10,8 @@ export type Erreur = "pseudoVide" | "pseudoPris" | "codeInconnu" | "sessionPerdu
 
 export type Action =
   | { type: "choisir"; equipe: Equipe; role: Role }
-  | { type: "lancer" }
+  /** La langue des mots est celle de l'hôte. */
+  | { type: "lancer"; langue: Langue }
   | { type: "placer"; indice: number; pos: Pos }
   | { type: "valider"; pos: Pos }
   | { type: "suivant" }

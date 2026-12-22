@@ -3,7 +3,8 @@ import { peutLancer, type JoueurPublic, type Vue } from "../shared/protocole.ts"
 import type { Equipe } from "../shared/regles.ts";
 import type { Connexion } from "./connexion.ts";
 import { Partage } from "./Partage.tsx";
-import { EQUIPES, T } from "./textes.ts";
+import { Pied } from "./Pied.tsx";
+import { EQUIPES, LANGUE, T } from "./textes.ts";
 
 export function Nom({ joueur, vue }: { joueur: JoueurPublic; vue: Vue }) {
   const notes = [joueur.id === vue.moi && T.salon.toi, joueur.id === vue.hote && T.salon.hote, !joueur.connecte && T.salon.absent].filter(Boolean);
@@ -49,10 +50,14 @@ export function Salon({ vue, cx }: { vue: Vue; cx: Connexion }) {
       <footer>
         {!pret && <p>{T.salon.incomplet}</p>}
         {vue.moi === vue.hote
-          ? <button className="principal" disabled={!pret} onClick={() => cx.agir({ type: "lancer" })}>{T.salon.lancer}</button>
+          ? <>
+              <p>{T.salon.mots}</p>
+              <button className="principal" disabled={!pret} onClick={() => cx.agir({ type: "lancer", langue: LANGUE })}>{T.salon.lancer}</button>
+            </>
           : pret && <p>{T.salon.attenteHote(hote.pseudo)}</p>}
         <button className="discret clair" onClick={() => cx.agir({ type: "quitter" })}>{T.menu.quitter}</button>
       </footer>
+      <Pied />
     </main>
   );
 }

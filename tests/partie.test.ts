@@ -4,7 +4,8 @@ import { after, before, beforeEach, test } from "node:test";
 import { setTimeout as pause } from "node:timers/promises";
 import { io, type Socket } from "socket.io-client";
 import { demarrer } from "../server/index.ts";
-import { CONFIG } from "../shared/config.ts";
+import { CONFIG, type Langue } from "../shared/config.ts";
+import { MOTS } from "../shared/mots.ts";
 import type { Action, Entree, Erreur, Session, VersClient, VersServeur, Vue } from "../shared/protocole.ts";
 import { placeLaPlusProche, distance, type Equipe, type Pos } from "../shared/regles.ts";
 
@@ -71,8 +72,8 @@ function positionLoin(b: Bot, eviter: Pos): Pos {
 test("partie complète à 4 : le secret ne sort jamais avant la révélation", async () => {
   const { hote, tous, qui } = await table();
   assert.deepEqual(tous.map((b) => b.moi.equipe + b.moi.role), ["Aplaceur", "Bplaceur", "Adevineur", "Bdevineur"]);
-  assert.equal(await tous[1].agir({ type: "lancer" }), "interdit");
-  assert.equal(await hote.agir({ type: "lancer" }), null);
+  assert.equal(await tous[1].agir({ type: "lancer", langue: "fr" }), "interdit");
+  assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), null);
 
   const vus = { trouve: 0, vol: 0, rate: 0 };
   const attendu = { A: 0, B: 0 };
@@ -137,9 +138,9 @@ test("partie complète à 4 : le secret ne sort jamais avant la révélation", a
   assert.equal(await hote.agir({ type: "salon" }), null);
   assert.equal(hote.vue.joueurs.length, 4);
   assert.equal(await tous[2].agir({ type: "choisir", equipe: "B", role: "devineur" }), null);
-  assert.equal(await hote.agir({ type: "lancer" }), "equipesIncompletes");
+  assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), "equipesIncompletes");
   await tous[2].agir({ type: "choisir", equipe: "A", role: "devineur" });
-  assert.equal(await hote.agir({ type: "lancer" }), null);
+  assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), null);
   assert.deepEqual(hote.partie.scores, { A: 0, B: 0 });
 });
 
@@ -159,7 +160,7 @@ test("entrée : code inconnu, pseudo vide ou pris, rôle de placeur unique", asy
 
 test("recharger la page : même place, secret compris ; l'ancien onglet est remplacé", async () => {
   const { hote, tous, qui } = await table();
-  await hote.agir({ type: "lancer" });
+  await hote.agir({ type: "lancer", langue: "fr" });
   const placeur = qui(hote.partie.equipeActive, "placeur");
   const vraie = positionLoin(placeur, { x: -999, y: -999 });
   await placeur.agir({ type: "placer", indice: 0, pos: vraie });
@@ -185,7 +186,7 @@ test("recharger la page : même place, secret compris ; l'ancien onglet est remp
 
 test("placeur parti : remplacé par l'hôte, et ne peut pas deviner son propre mot en revenant", async () => {
   const { hote, tous, qui } = await table();
-  await hote.agir({ type: "lancer" });
+  await hote.agir({ type: "lancer", langue: "fr" });
   const active = hote.partie.equipeActive;
   const placeur = qui(active, "placeur");
   const devineur = qui(active, "devineur");
@@ -226,7 +227,7 @@ test("hôte qui quitte : remplacé aussitôt ; partie vide : supprimée après l
 
 test("messages mal formés : le serveur tient bon", async () => {
   const { hote } = await table();
-  await hote.agir({ type: "lancer" });
+  await hote.agir({ type: "lancer", langue: "fr" });
   const brut = hote.socket as unknown as Socket;
   for (const m of [null, 3, "x", {}, { type: "placer" }, { type: "placer", indice: "length", pos: { x: {}, y: [] } }, { type: "valider", pos: null }, { type: "choisir", equipe: "__proto__" }]) {
     brut.emit("action", m);
@@ -242,4 +243,13 @@ test("messages mal formés : le serveur tient bon", async () => {
     assert.ok((await brutB.emitWithAck("reprendre", m)).erreur);
   }
   assert.equal(hote.partie.phase, "placement");
+});
+
+test("langue : les mots suivent l'hôte, et une langue inconnue donne le français", async () => {
+  const { hote } = await table();
+  for (const [langue, attendue] of [["en", "en"], ["es", "es"], ["toString", "fr"], [{ toString: 1 }, "fr"], [undefined, "fr"]] as [Langue, Langue][]) {
+    assert.equal(await hote.agir({ type: "lancer", langue }), null);
+    for (const c of hote.partie.grille) assert.ok(MOTS[attendue].includes(c.carte.valeur), `${c.carte.valeur} en ${attendue}`);
+    await hote.agir({ type: "salon" });
+  }
 });

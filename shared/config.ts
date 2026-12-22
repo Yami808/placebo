@@ -1,6 +1,12 @@
 /** Le nom du jeu : le changer ici suffit. */
 export const NOM_DU_JEU = "Placebo";
 
+/** Adresse e-mail publiée dans les pages légales (client/legal/). */
+export const CONTACT = "contact@larplab.dev";
+
+export const LANGUES = { fr: "Français", en: "English", es: "Español" };
+export type Langue = keyof typeof LANGUES;
+
 /** Tous les réglages. Les distances sont en unités de grille, jamais en pixels. */
 export const CONFIG = {
   grille: { largeur: 1200, hauteur: 1500 },

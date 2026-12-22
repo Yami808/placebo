@@ -5,6 +5,7 @@ import { autre, equipeAuJeu, type Equipe, type Pos, type VuePartie } from "../sh
 import type { Connexion } from "./connexion.ts";
 import { Grille, type Essai, type Mobile, type Verite } from "./Grille.tsx";
 import { Partage } from "./Partage.tsx";
+import { Pied } from "./Pied.tsx";
 import { Nom } from "./Salon.tsx";
 import { EQUIPES, T } from "./textes.ts";
 
@@ -95,7 +96,7 @@ function Menu({ vue, cx }: { vue: Vue; cx: Connexion }) {
                 <h2>{EQUIPES[e].embleme} {T.les(e)}</h2>
                 <ul>
                   {vue.joueurs.filter((j) => j.equipe === e).sort((a, b) => b.role.localeCompare(a.role)).map((j) => (
-                    <li key={j.id}>{j.role === "placeur" && <small>{T.salon.placeur} : </small>}<Nom joueur={j} vue={vue} /></li>
+                    <li key={j.id}>{j.role === "placeur" && <small>{T.menu.placeur} </small>}<Nom joueur={j} vue={vue} /></li>
                   ))}
                 </ul>
               </section>
@@ -104,6 +105,7 @@ function Menu({ vue, cx }: { vue: Vue; cx: Connexion }) {
           {vue.moi === vue.hote && <button onClick={() => confirm(T.menu.confirmerSalon) && cx.agir({ type: "salon" })}>{T.menu.retourSalon}</button>}
           <button onClick={() => confirm(T.menu.confirmerQuitter) && cx.agir({ type: "quitter" })}>{T.menu.quitter}</button>
           <button className="principal" onClick={() => ref.current!.close()}>{T.menu.fermer}</button>
+          <Pied />
         </div>
       </dialog>
     </>

@@ -1,4 +1,4 @@
-const VOYELLE = "aeiouyàâäéèêëîïôöùûüœæ";
+const VOYELLE = "aeiouyàâäáéèêëíîïóôöúùûüœæ";
 /** Fin de syllabe : devant une consonne (ou ch, ph, tr, bl…) suivie d'une voyelle. */
 const SYLLABE = new RegExp(`(?=(?:[cgpt]h|gn|[bcdfgptv][rl]|[^${VOYELLE}])[${VOYELLE}])`, "gi");
 
