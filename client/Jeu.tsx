@@ -62,7 +62,7 @@ function Absence({ vue, p, cx }: { vue: Vue; p: VuePartie; cx: Connexion }) {
   const hote = vue.joueurs.find((j) => j.id === vue.hote)!;
   const auJeu = equipeAuJeu(p);
   const sansPlaceur = [auJeu, autre(auJeu)].find((e) => placeurAbsent(vue.joueurs, e));
-  const sansDevineur = (["A", "B"] as const).find((e) => !vue.joueurs.some((j) => j.connecte && j.equipe === e && j.role === "devineur"));
+  const sansDevineur = [auJeu, autre(auJeu)].find((e) => !vue.joueurs.some((j) => j.connecte && j.equipe === e && j.role === "devineur"));
   const manque = sansDevineur ?? (sansPlaceur && !peutRemplacer(vue.joueurs, sansPlaceur) ? sansPlaceur : undefined);
   if (!sansPlaceur && !manque) return null;
   return (

@@ -3,7 +3,7 @@ import { randomInt, randomUUID } from "node:crypto";
 import { CONFIG } from "../shared/config.ts";
 import { MOTS } from "../shared/mots.ts";
 import { peutLancer, peutRemplacer, placeurAbsent, type Action, type Erreur, type Vue } from "../shared/protocole.ts";
-import { deplacer, nouvellePartie, peutJouer, placer, suivant, valider, vuePour, type Equipe, type Partie, type Pos, type Role } from "../shared/regles.ts";
+import { deplacer, equipeAuJeu, nouvellePartie, peutJouer, placer, suivant, valider, vuePour, type Equipe, type Partie, type Pos, type Role } from "../shared/regles.ts";
 
 export type Joueur = {
   id: string;
@@ -39,12 +39,18 @@ export function creerSalon(): Salon {
 export const nettoyerPseudo = (pseudo: unknown) =>
   typeof pseudo === "string" ? [...pseudo.trim().replace(/\s+/g, " ")].slice(0, CONFIG.longueurPseudo).join("").trim() : "";
 
-/** Équipe la moins nombreuse. Dans le salon, on propose le rôle de placeur s'il est libre ; en cours de partie, toujours devineur. */
+/**
+ * Un pseudo dont le joueur est déconnecté rend sa place : onglet fermé, autre appareil.
+ * Sinon, équipe la moins nombreuse. Dans le salon, on propose le rôle de placeur s'il est libre ; en cours de partie, toujours devineur.
+ */
 export function ajouterJoueur(salon: Salon, pseudo: string): Joueur | Erreur {
   if (!pseudo) return "pseudoVide";
-  if (salon.joueurs.some((j) => j.connecte && j.pseudo.toLowerCase() === pseudo.toLowerCase())) return "pseudoPris";
+  const homonyme = salon.joueurs.find((j) => j.pseudo.toLowerCase() === pseudo.toLowerCase());
+  if (homonyme) return homonyme.connecte ? "pseudoPris" : homonyme;
   const taille = (e: Equipe) => salon.joueurs.filter((j) => j.connecte && j.equipe === e).length;
-  const equipe: Equipe = taille("B") < taille("A") ? "B" : "A";
+  const ecart = taille("A") - taille("B");
+  // À égalité en cours de partie, l'équipe qui joue : c'est elle qui peut être bloquée sans devineur.
+  const equipe: Equipe = ecart > 0 ? "B" : ecart < 0 || !salon.partie ? "A" : equipeAuJeu(salon.partie);
   const role: Role = !salon.partie && !salon.joueurs.some((j) => j.equipe === equipe && j.role === "placeur") ? "placeur" : "devineur";
   const joueur: Joueur = { id: randomUUID(), jeton: randomUUID(), pseudo, equipe, role, connecte: true, absentDepuis: 0, socketId: "" };
   salon.joueurs.push(joueur);

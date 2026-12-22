@@ -137,9 +137,9 @@ test("partie complète à 4 : le secret ne sort jamais avant la révélation", a
 
   assert.equal(await hote.agir({ type: "salon" }), null);
   assert.equal(hote.vue.joueurs.length, 4);
-  assert.equal(await tous[2].agir({ type: "choisir", equipe: "B", role: "devineur" }), null);
+  assert.equal(await hote.agir({ type: "choisir", equipe: "A", role: "devineur" }), null);
   assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), "equipesIncompletes");
-  await tous[2].agir({ type: "choisir", equipe: "A", role: "devineur" });
+  await hote.agir({ type: "choisir", equipe: "A", role: "placeur" });
   assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), null);
   assert.deepEqual(hote.partie.scores, { A: 0, B: 0 });
 });
@@ -213,6 +213,42 @@ test("placeur parti : remplacé par l'hôte, et ne peut pas deviner son propre m
   assert.equal(revenu.moi.role, "devineur");
   assert.equal(await revenu.agir({ type: "valider", pos: vraie }), "interdit");
   assert.equal(await tardif.agir({ type: "valider", pos: vraie }), null);
+});
+
+test("lancée à 2 placeurs : les suivants arrivent en devineurs, d'abord dans l'équipe qui joue", async () => {
+  const { hote, qui } = await table(2);
+  assert.equal(await hote.agir({ type: "lancer", langue: "fr" }), null);
+  const active = hote.partie.equipeActive;
+  const placeur = qui(active, "placeur");
+  const vraie = positionLoin(placeur, { x: -999, y: -999 });
+  await placeur.agir({ type: "placer", indice: 0, pos: vraie });
+
+  const [premier, second] = [new Bot(), new Bot()];
+  await premier.rejoindre(hote.session.code, "Premier");
+  await second.rejoindre(hote.session.code, "Second");
+  await pause(30);
+  assert.deepEqual([premier.moi.equipe, premier.moi.role, premier.partie.vraiePos], [active, "devineur", null]);
+  assert.deepEqual([second.moi.equipe, second.moi.role], [active === "A" ? "B" : "A", "devineur"]);
+  assert.equal(await second.agir({ type: "choisir", equipe: active, role: "placeur" }), "interdit");
+  assert.equal(await premier.agir({ type: "valider", pos: vraie }), null);
+});
+
+test("onglet fermé : revenir avec le code et le même pseudo rend la place", async () => {
+  const { hote, qui } = await table();
+  await hote.agir({ type: "lancer", langue: "fr" });
+  const placeur = qui(hote.partie.equipeActive, "placeur");
+  const vraie = positionLoin(placeur, { x: -999, y: -999 });
+  await placeur.agir({ type: "placer", indice: 0, pos: vraie });
+  const pseudo = placeur.moi.pseudo;
+  assert.deepEqual(await new Bot().rejoindre(placeur.session.code, pseudo), { erreur: "pseudoPris" });
+
+  placeur.socket.disconnect();
+  await pause(30);
+  const revenu = new Bot();
+  await revenu.rejoindre(placeur.session.code, pseudo.toUpperCase());
+  await pause(30);
+  assert.deepEqual([revenu.vue.moi, revenu.moi.role, revenu.vue.joueurs.length], [placeur.vue.moi, "placeur", 4]);
+  assert.deepEqual(revenu.partie.vraiePos, vraie);
 });
 
 test("hôte qui quitte : remplacé aussitôt ; partie vide : supprimée après le délai", async () => {

@@ -42,7 +42,7 @@ export const fr = {
     lancer: "Lancer la partie",
     mots: "Les mots de la partie seront en français.",
     attenteHote: (pseudo: string) => `${pseudo} va lancer la partie.`,
-    incomplet: "Il faut 1 planqueur et au moins 1 sniper connectés dans chaque équipe.",
+    incomplet: "Il faut 1 planqueur connecté dans chaque équipe. Les snipers peuvent arriver en cours de partie.",
     toi: "toi",
     hote: "hôte",
     absent: "absent",
@@ -112,11 +112,11 @@ export const fr = {
 
   erreurs: {
     pseudoVide: "Choisis un pseudo pour entrer.",
-    pseudoPris: "Ce pseudo est déjà pris dans cette partie. Essaies-en un autre.",
+    pseudoPris: "Ce pseudo est déjà pris dans cette partie. Si c'est le tien, réessaie dans quelques secondes.",
     codeInconnu: "Aucune partie avec ce code. Vérifie-le auprès de l'hôte.",
     sessionPerdue: "Cette partie n'existe plus. Tu peux en créer une nouvelle.",
     placeurPris: "Il y a déjà un planqueur dans cette équipe.",
-    equipesIncompletes: "Il faut 1 planqueur et au moins 1 sniper connectés dans chaque équipe.",
+    equipesIncompletes: "Il faut 1 planqueur connecté dans chaque équipe. Les snipers peuvent arriver en cours de partie.",
     manqueDevineur: "Il faut garder au moins un sniper dans l'équipe.",
     interdit: "",
   } satisfies Record<Erreur, string>,

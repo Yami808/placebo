@@ -41,7 +41,7 @@ export const en: Textes = {
     lancer: "Start the game",
     mots: "The words in this game will be in English.",
     attenteHote: (pseudo) => `${pseudo} will start the game.`,
-    incomplet: "Each team needs 1 hider and at least 1 sniper online.",
+    incomplet: "Each team needs 1 hider online. Snipers can join during the game.",
     toi: "you",
     hote: "host",
     absent: "away",
@@ -111,11 +111,11 @@ export const en: Textes = {
 
   erreurs: {
     pseudoVide: "Pick a nickname to join.",
-    pseudoPris: "That nickname is already taken in this game. Try another one.",
+    pseudoPris: "That nickname is already taken in this game. If it's yours, try again in a few seconds.",
     codeInconnu: "No game with this code. Check it with the host.",
     sessionPerdue: "This game no longer exists. You can create a new one.",
     placeurPris: "This team already has a hider.",
-    equipesIncompletes: "Each team needs 1 hider and at least 1 sniper online.",
+    equipesIncompletes: "Each team needs 1 hider online. Snipers can join during the game.",
     manqueDevineur: "The team must keep at least one sniper.",
     interdit: "",
   },

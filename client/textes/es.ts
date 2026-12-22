@@ -43,7 +43,7 @@ export const es: Textes = {
     lancer: "Empezar la partida",
     mots: "Las palabras de la partida estarán en español.",
     attenteHote: (pseudo) => `${pseudo} va a empezar la partida.`,
-    incomplet: "Cada equipo necesita 1 escondedor y al menos 1 tirador conectados.",
+    incomplet: "Cada equipo necesita 1 escondedor conectado. Los tiradores pueden unirse durante la partida.",
     toi: "tú",
     hote: "anfitrión",
     absent: "ausente",
@@ -113,11 +113,11 @@ export const es: Textes = {
 
   erreurs: {
     pseudoVide: "Elige un apodo para entrar.",
-    pseudoPris: "Ese apodo ya está en uso en esta partida. Prueba con otro.",
+    pseudoPris: "Ese apodo ya está en uso en esta partida. Si es el tuyo, inténtalo de nuevo en unos segundos.",
     codeInconnu: "No hay ninguna partida con ese código. Compruébalo con el anfitrión.",
     sessionPerdue: "Esta partida ya no existe. Puedes crear una nueva.",
     placeurPris: "Este equipo ya tiene un escondedor.",
-    equipesIncompletes: "Cada equipo necesita 1 escondedor y al menos 1 tirador conectados.",
+    equipesIncompletes: "Cada equipo necesita 1 escondedor conectado. Los tiradores pueden unirse durante la partida.",
     manqueDevineur: "El equipo debe conservar al menos un tirador.",
     interdit: "",
   },

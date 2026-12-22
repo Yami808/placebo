@@ -42,8 +42,8 @@ export type VersClient = {
 const compter = (joueurs: JoueurPublic[], equipe: Equipe, role: Role) =>
   joueurs.filter((j) => j.connecte && j.equipe === equipe && j.role === role).length;
 
-export const peutLancer = (joueurs: JoueurPublic[]) =>
-  (["A", "B"] as const).every((e) => compter(joueurs, e, "placeur") === 1 && compter(joueurs, e, "devineur") >= 1);
+/** Deux placeurs suffisent : les devineurs peuvent arriver en cours de partie. */
+export const peutLancer = (joueurs: JoueurPublic[]) => (["A", "B"] as const).every((e) => compter(joueurs, e, "placeur") === 1);
 
 export const placeurAbsent = (joueurs: JoueurPublic[], equipe: Equipe) => compter(joueurs, equipe, "placeur") === 0;
 
