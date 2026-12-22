@@ -22,7 +22,7 @@ body { min-height: 100dvh; background: radial-gradient(circle at 50% 30%, #2b615
 h1, h2 { font-family: var(--titre); line-height: 1.1; }
 ul { list-style: none; padding: 0; }
 
-button, input, select { font: inherit; color: inherit; min-height: 44px; border-radius: 10px; }
+button, input { font: inherit; color: inherit; min-height: 44px; border-radius: 10px; }
 button {
   padding: 8px 14px; border: 0; background: #fffaf0; color: var(--encre); font-weight: 600; cursor: pointer; touch-action: manipulation;
   box-shadow: 0 3px 0 #c9b48b, 0 0 0 1px #c9b48b;
@@ -47,8 +47,8 @@ input { width: 100%; padding: 8px 12px; border: 2px solid #b79e74; background: #
 .bandeau { position: fixed; inset: auto 12px 12px; margin: auto; max-width: 420px; z-index: 5; background: var(--encre); border-radius: 12px; }
 
 .pied { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: center; font-size: 14px; }
-.pied label { display: flex; gap: 8px; align-items: center; }
-.pied select { padding: 8px; border: 2px solid #b79e74; background: #fff; color: var(--encre); font-weight: 400; }
+.langues { display: flex; gap: 8px; }
+.langues [aria-pressed="true"] { background: var(--jaune); transform: translateY(2px); box-shadow: 0 1px 0 var(--jaune-ombre); }
 .pied a { color: inherit; padding: 12px 0; }
 .page > .pied { color: var(--papier); }
 
