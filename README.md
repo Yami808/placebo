@@ -46,7 +46,7 @@ Après chaque changement, arrête le jeu (Ctrl+C) et relance `npm start`.
 Adresse : https://placebo.larplab.dev, réglée par `routes` dans `wrangler.jsonc`. Cloudflare sert la page ; un seul Durable Object (`server/worker.js`) garde toutes les parties en mémoire.
 
 - Essayer en local : `npm run cf:dev`
-- Mettre en ligne : `npm run cf:deploy` (un push ne suffit pas)
+- Mettre en ligne : un push sur `main` suffit, Cloudflare construit et publie tout seul. Lance `npm test` avant. À la main : `npm run cf:deploy`
 
 Une mise en ligne efface les parties en cours. Si tous les joueurs se déconnectent en même temps, Cloudflare peut effacer la partie avant les 10 minutes prévues.
 
